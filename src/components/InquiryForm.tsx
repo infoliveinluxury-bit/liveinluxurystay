@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { CONTACT_INFO } from "@/data/seedData";
 
 interface InquiryFormProps {
   type: "contact" | "partner";
@@ -32,12 +33,35 @@ export default function InquiryForm({ type, title, submitLabel }: InquiryFormPro
       if (!res.ok) {
         setStatus({ ok: false, msg: data.error || "Failed to submit." });
       } else {
-        setStatus({ ok: true, msg: data.message });
+        const label = type === "partner" ? "List Your Property Inquiry" : "Contact Inquiry";
+        const waMsg = [
+          `Hi Live In Luxury! ${label}:`,
+          `• Name: ${name}`,
+          `• Email: ${email}`,
+          phone ? `• Phone: ${phone}` : "",
+          subject
+            ? `• ${type === "partner" ? "Property Location" : "Subject"}: ${subject}`
+            : "",
+          `• Message: ${message}`,
+        ]
+          .filter(Boolean)
+          .join("\n");
+        const waUrl = `${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(waMsg)}`;
+
+        setStatus({
+          ok: true,
+          msg: "Submitted! Opening WhatsApp & sending email confirmation...",
+        });
         setName("");
         setEmail("");
         setPhone("");
         setSubject("");
         setMessage("");
+
+        const win = window.open(waUrl, "_blank");
+        if (!win) {
+          window.location.href = waUrl;
+        }
       }
     } catch {
       setStatus({ ok: false, msg: "Network error. Please try again." });

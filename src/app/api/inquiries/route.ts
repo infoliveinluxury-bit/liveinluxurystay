@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Inquiry from "@/models/Inquiry";
 import { getAdminStore } from "@/lib/adminStore";
+import { sendInquiryEmails } from "@/lib/mailer";
 
 export async function GET() {
   try {
@@ -45,6 +46,14 @@ export async function POST(req: Request) {
         subject: subject || "",
         message,
       });
+      await sendInquiryEmails({
+        type: type === "partner" ? "partner" : "contact",
+        name,
+        email,
+        phone: phone || "",
+        subject: subject || "",
+        message,
+      });
       return NextResponse.json({
         success: true,
         inquiry: created,
@@ -64,6 +73,15 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
     store.inquiries.unshift(record);
+
+    await sendInquiryEmails({
+      type: type === "partner" ? "partner" : "contact",
+      name,
+      email,
+      phone: phone || "",
+      subject: subject || "",
+      message,
+    });
 
     return NextResponse.json({
       success: true,

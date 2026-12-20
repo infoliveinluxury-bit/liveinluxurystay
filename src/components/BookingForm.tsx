@@ -80,11 +80,34 @@ export default function BookingForm({
       if (!res.ok) {
         setStatus({ ok: false, msg: data.error || "Something went wrong." });
       } else {
-        setStatus({ ok: true, msg: data.message });
+        const waMsg = [
+          `Hi Live In Luxury! New Villa Booking Request:`,
+          `• Villa: ${villaName}`,
+          `• Name: ${name}`,
+          `• Phone: ${phone}`,
+          `• Email: ${email}`,
+          `• Check-In: ${checkIn}`,
+          `• Check-Out: ${checkOut}`,
+          `• Guests: ${adults} Adults${kidsSummary}`,
+          notes.trim() ? `• Notes: ${notes.trim()}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
+        const waUrl = `${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(waMsg)}`;
+
+        setStatus({
+          ok: true,
+          msg: "Booking request sent! Opening WhatsApp & sending email confirmation...",
+        });
         setName("");
         setPhone("");
         setEmail("");
         setNotes("");
+
+        const win = window.open(waUrl, "_blank");
+        if (!win) {
+          window.location.href = waUrl;
+        }
       }
     } catch {
       setStatus({ ok: false, msg: "Network error. Please try again." });

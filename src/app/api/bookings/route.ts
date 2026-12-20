@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Booking from "@/models/Booking";
 import { getAdminStore } from "@/lib/adminStore";
+import { sendBookingEmails } from "@/lib/mailer";
 
 export async function GET() {
   try {
@@ -48,6 +49,16 @@ export async function POST(req: Request) {
         guests: Number(guests) || 2,
         notes: notes || "",
       });
+      await sendBookingEmails({
+        villaName: villaName || villaSlug,
+        name,
+        phone,
+        email,
+        checkIn,
+        checkOut,
+        guests: Number(guests) || 2,
+        notes: notes || "",
+      });
       return NextResponse.json({
         success: true,
         booking: created,
@@ -72,6 +83,17 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
     store.bookings.unshift(record);
+
+    await sendBookingEmails({
+      villaName: villaName || villaSlug,
+      name,
+      phone,
+      email,
+      checkIn,
+      checkOut,
+      guests: Number(guests) || 2,
+      notes: notes || "",
+    });
 
     return NextResponse.json({
       success: true,
