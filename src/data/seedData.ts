@@ -1413,7 +1413,7 @@ export const CONTACT_INFO = {
   phonePrimary: "+91 77009 00819",
   phoneSecondary: "+91 93725 32566",
   whatsappUrl: "https://wa.me/917700900819",
-  instagramUrl: "https://www.instagram.com/liveinluxurystay/",
+  instagramUrl: "https://www.instagram.com/live.in.luxury1/",
   email: "info.liveinluxury@gmail.com",
   address: "Office No 27, Shreeji Arcade, Opera House, Charni Road, Mumbai 400004",
   hours: "Monday to Sunday · 9:00 AM to 9:00 PM",
