@@ -11,6 +11,8 @@ const BHK_OPTIONS = [
   { label: "3BHK", value: "3" },
   { label: "4BHK", value: "4" },
   { label: "5BHK", value: "5" },
+  { label: "6BHK", value: "6" },
+  { label: "7BHK", value: "7" },
 ];
 
 export default function DiscoverLocationsSection() {
@@ -99,7 +101,7 @@ export default function DiscoverLocationsSection() {
 
                 {/* BHK Dropdown */}
                 {isOpen && (
-                  <div className="absolute left-0 right-0 mt-2 z-30 bg-white rounded-2xl border border-[#e6ddd3] shadow-xl p-1.5 space-y-0.5">
+                  <div className="absolute left-0 right-0 mt-2 z-40 bg-white rounded-2xl border border-[#e6ddd3] shadow-xl p-1.5 space-y-0.5">
                     {BHK_OPTIONS.map((opt) => {
                       const href = opt.value
                         ? `/rooms?location=${place.slug}&bhk=${opt.value}`

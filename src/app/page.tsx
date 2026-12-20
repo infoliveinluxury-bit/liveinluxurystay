@@ -36,7 +36,7 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* 2. Discover The Locations (with BHK Dropdown) */}
-      <div className="relative overflow-hidden">
+      <div className="relative z-20">
         <PolaroidSticker
           src="/storage/7a2751a0-50e5-494e-b3fb-cc196a377681.avif"
           className="absolute top-3 right-2 sm:top-5 sm:right-6 rotate-6 z-10"

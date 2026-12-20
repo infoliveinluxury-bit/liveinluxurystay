@@ -62,20 +62,31 @@ export default function Header() {
           Live In Luxury
         </Link>
 
-        {/* Mobile Right: Shopping-Bag Wishlist Icon */}
-        <button
-          type="button"
-          onClick={() => setWishlistOpen(true)}
-          aria-label="Open Wishlist"
-          className="md:hidden relative p-2 rounded-full border border-neutral-200 text-neutral-800 hover:border-[#ff7000] hover:text-[#ff7000] transition cursor-pointer shrink-0"
-        >
-          <ShoppingBag className="w-5 h-5" />
-          {wishlistCount > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff7000] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
-              {wishlistCount}
-            </span>
-          )}
-        </button>
+        {/* Mobile Right: Call + Shopping-Bag Wishlist Icons */}
+        <div className="md:hidden flex items-center gap-2 shrink-0">
+          <a
+            href={`tel:${CONTACT_INFO.phonePrimary.replace(/\s+/g, "")}`}
+            aria-label="Call Us"
+            title={`Call ${CONTACT_INFO.phonePrimary}`}
+            className="p-2 rounded-full border border-neutral-200 text-[#ff7000] hover:border-[#ff7000] transition"
+          >
+            <Phone className="w-4 h-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setWishlistOpen(true)}
+            aria-label="Open Wishlist"
+            className="relative p-2 rounded-full border border-neutral-200 text-neutral-800 hover:border-[#ff7000] hover:text-[#ff7000] transition cursor-pointer shrink-0"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {wishlistCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff7000] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
+                {wishlistCount}
+              </span>
+            )}
+          </button>
+        </div>
 
         {/* Center Airbnb-style Icon Tabs */}
         <nav className="hidden lg:flex items-center gap-7">

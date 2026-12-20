@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import InquiryForm from "@/components/InquiryForm";
 import { CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "List Your Property — Partner With Live In Luxury",
+  description:
+    "Own a luxury villa in Lonavala, Karjat, Alibaug, or Pawna? Partner with Live In Luxury for end-to-end management, marketing & higher occupancy.",
+  alternates: {
+    canonical: "/list-your-property",
+  },
+};
 
 export default function ListYourPropertyPage() {
   return (

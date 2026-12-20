@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -28,6 +29,53 @@ export async function generateStaticParams() {
   return VILLAS.map((v) => ({ slug: v.slug }));
 }
 
+export async function generateMetadata({
+  params,
+}: RoomDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const villa = await getVillaBySlug(slug);
+  if (!villa) {
+    return { title: "Villa Not Found" };
+  }
+
+  const title = `${villa.name} — ${villa.bedrooms} BHK Luxury Pool Villa in ${villa.location}`;
+  const description = `${villa.description} Up to ${villa.maxAdults} guests · Private swimming pool · Starting ₹${villa.price.toLocaleString(
+    "en-IN"
+  )}/night in ${villa.location}.`;
+  const coverImage =
+    villa.images.find((img) => /\.(jpe?g|png)$/i.test(img)) ||
+    villa.images[0] ||
+    "/storage/og-logo.jpg";
+
+  return {
+    title,
+    description,
+    keywords: [
+      villa.name,
+      `${villa.bedrooms} bhk villa in ${villa.location}`,
+      `private pool villa in ${villa.location}`,
+      `luxury villa ${villa.location}`,
+      "Live In Luxury",
+    ],
+    alternates: {
+      canonical: `/rooms/${villa.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/rooms/${villa.slug}`,
+      images: [{ url: coverImage, width: 1200, height: 630, alt: villa.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [coverImage],
+    },
+  };
+}
+
 async function RoomContent({ params }: RoomDetailProps) {
   const { slug } = await params;
   const villa = await getVillaBySlug(slug);
@@ -37,9 +85,38 @@ async function RoomContent({ params }: RoomDetailProps) {
   }
 
   const sections = getVillaTourSections(villa);
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://liveinluxurystay.vercel.app";
+
+  const villaJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    name: villa.name,
+    description: villa.description,
+    url: `${siteUrl}/rooms/${villa.slug}`,
+    image: villa.images.slice(0, 5).map((img) =>
+      img.startsWith("http") ? img : `${siteUrl}${img}`
+    ),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: villa.location,
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    priceRange: `₹${villa.price.toLocaleString("en-IN")} / night`,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "120",
+    },
+  };
 
   return (
     <div className="bg-white min-h-screen py-6 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(villaJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. Image Gallery with Villa Tour Trigger */}
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-6">

@@ -3,7 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Compass, Home, ShoppingBag, Phone } from "lucide-react";
+import { Compass, Home, ShoppingBag } from "lucide-react";
+
+function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 import { CONTACT_INFO } from "@/data/seedData";
 import { useWishlist } from "@/lib/wishlist";
 import WishlistDrawer from "@/components/WishlistDrawer";
@@ -57,15 +67,15 @@ export default function MobileBottomNav() {
           <span>Wishlist</span>
         </button>
 
-        <Link
-          href="/contact-us"
-          className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold transition ${
-            pathname === "/contact-us" ? "text-[#ff7000]" : "text-neutral-500"
-          }`}
+        <a
+          href={CONTACT_INFO.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-semibold text-[#E4405F] transition"
         >
-          <Phone className="w-5 h-5" />
-          <span>Contact</span>
-        </Link>
+          <InstagramIcon className="w-5 h-5" />
+          <span>Instagram</span>
+        </a>
 
         <a
           href={CONTACT_INFO.whatsappUrl}

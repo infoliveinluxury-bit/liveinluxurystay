@@ -1,6 +1,30 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import CheckAvailabilityBar from "@/components/CheckAvailabilityBar";
 import RoomsCatalogClient from "@/components/RoomsCatalogClient";
+
+export const metadata: Metadata = {
+  title: "All Luxury Pool Villas in Lonavala, Karjat, Alibaug & Pawna",
+  description:
+    "Browse 2 BHK, 3 BHK, 4 BHK, 5 BHK, 6 BHK & 7 BHK private pool villas across Lonavala, Karjat, Alibaug & Pawna. Filter by location, guests & budget and book directly.",
+  alternates: {
+    canonical: "/rooms",
+  },
+  openGraph: {
+    title: "Our Luxury Pool Villas | Live In Luxury",
+    description:
+      "Handpicked 3 BHK, 4 BHK & 5 BHK private pool villas in Lonavala, Karjat, Alibaug & Pawna.",
+    url: "/rooms",
+    images: [
+      {
+        url: "/storage/og-logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Live In Luxury",
+      },
+    ],
+  },
+};
 
 interface RoomsPageProps {
   searchParams: Promise<{

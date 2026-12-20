@@ -1271,11 +1271,6 @@ export const VILLAS: Villa[] = [
 
 export const REEL_VIDEOS = [
   {
-    id: 1,
-    title: "Casa Coco Walkthrough",
-    src: "/videos/WhatsApp Video 2026-01-22 at 12.59.05 PM (1).mp4",
-  },
-  {
     id: 2,
     title: "Poolside Sunset Vibes",
     src: "/videos/WhatsApp Video 2026-01-22 at 12.59.18 PM.mp4",
@@ -1418,6 +1413,7 @@ export const CONTACT_INFO = {
   phonePrimary: "+91 77009 00819",
   phoneSecondary: "+91 93725 32566",
   whatsappUrl: "https://wa.me/917700900819",
+  instagramUrl: "https://www.instagram.com/liveinluxurystay/",
   email: "info.liveinluxury@gmail.com",
   address: "Office No 27, Shreeji Arcade, Opera House, Charni Road, Mumbai 400004",
   hours: "Monday to Sunday · 9:00 AM to 9:00 PM",

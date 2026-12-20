@@ -1,5 +1,15 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About Us — Handpicked Luxury Villa Stays",
+  description:
+    "Learn about Live In Luxury — curating aesthetic private pool villas with dedicated caretakers and warm hospitality across Maharashtra.",
+  alternates: {
+    canonical: "/about-us",
+  },
+};
 
 export default function AboutUsPage() {
   const promises = [

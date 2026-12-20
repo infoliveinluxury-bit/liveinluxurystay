@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { CONTACT_INFO } from "@/data/seedData";
+
+export const metadata: Metadata = {
+  title: "Contact Us — Book Direct or Plan Group Celebrations",
+  description:
+    "Contact Live In Luxury at +91 77009 00819 or info.liveinluxury@gmail.com for villa bookings, availability, brand shoots, and group events.",
+  alternates: {
+    canonical: "/contact-us",
+  },
+};
 
 export default function ContactUsPage() {
   return (

@@ -6,12 +6,47 @@ import { createPortal } from "react-dom";
 import { X, MapPin, BedDouble, ArrowRight } from "lucide-react";
 import { GALLERIES, PLACES, VILLAS } from "@/data/seedData";
 
+const CATEGORY_CARDS = [
+  {
+    id: "corporate",
+    title: "For Corporate Outing",
+    image: "/storage/hero-sunset-terrace.jpg",
+  },
+  {
+    id: "wedding",
+    title: "For Wedding & Party",
+    image: "/storage/galleries/whatsapp-image-2025-11-30-at-125043-fceedad9-550x660.webp",
+  },
+  {
+    id: "brand-shoots",
+    title: "For Brand Shoots",
+    image: GALLERIES[0]?.image || "/storage/galleries/whatsapp-image-2025-11-30-at-123403-f4a239f2-550x660.webp",
+  },
+  {
+    id: "pure-veg",
+    title: "For Pure Veg & Jain",
+    image: "/storage/cat-pure-veg.jpg",
+  },
+  {
+    id: "family",
+    title: "For Family Vacation",
+    image: "/storage/general/dsc09587.jpg",
+  },
+  {
+    id: "pets",
+    title: "For Pets",
+    image: "/storage/cat-pets.jpg",
+  },
+];
+
 const BHK_OPTIONS = [
   { label: "ALL", value: "" },
   { label: "2 BHK", value: "2" },
   { label: "3 BHK", value: "3" },
   { label: "4 BHK", value: "4" },
   { label: "5 BHK", value: "5" },
+  { label: "6 BHK", value: "6" },
+  { label: "7 BHK", value: "7" },
 ];
 
 export default function SelectByCategorySection() {
@@ -69,8 +104,8 @@ export default function SelectByCategorySection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-          {GALLERIES.map((g) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+          {CATEGORY_CARDS.map((g) => (
             <button
               key={g.id}
               type="button"

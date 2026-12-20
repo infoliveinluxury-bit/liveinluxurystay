@@ -174,6 +174,18 @@ export default function RoomsCatalogClient({
   const categorySections = useMemo(() => {
     const sections = [
       {
+        id: "7bhk",
+        eyebrow: "Ultra Luxury Estates",
+        title: "7 BHK Grand Villas",
+        items: filtered.filter((v) => v.bedrooms === 7),
+      },
+      {
+        id: "6bhk",
+        eyebrow: "Mega Estates",
+        title: "6 BHK Luxury Villas",
+        items: filtered.filter((v) => v.bedrooms === 6),
+      },
+      {
         id: "5bhk",
         eyebrow: "Grand Estates",
         title: "5 BHK Luxury Villas",
@@ -270,9 +282,12 @@ export default function RoomsCatalogClient({
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { label: "All BHK", bhkVal: 0, guestsVal: 0 },
+              { label: "2 BHK", bhkVal: 2, guestsVal: 0 },
               { label: "3 BHK", bhkVal: 3, guestsVal: 0 },
               { label: "4 BHK", bhkVal: 4, guestsVal: 0 },
               { label: "5 BHK", bhkVal: 5, guestsVal: 0 },
+              { label: "6 BHK", bhkVal: 6, guestsVal: 0 },
+              { label: "7 BHK", bhkVal: 7, guestsVal: 0 },
               { label: "Large Groups (15+)", bhkVal: 0, guestsVal: 15 },
             ].map((cat) => {
               const active =

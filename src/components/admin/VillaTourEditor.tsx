@@ -21,6 +21,7 @@ interface VillaTourEditorProps {
 
 export default function VillaTourEditor({ sections, onChange }: VillaTourEditorProps) {
   const [urlInputs, setUrlInputs] = useState<Record<number, string>>({});
+  const [uploadingSection, setUploadingSection] = useState<number | null>(null);
   const [dragState, setDragState] = useState<{ sIdx: number; iIdx: number } | null>(null);
   const [imgMeta, setImgMeta] = useState<
     Record<string, { w: number; h: number; fit: string; badgeClass: string }>
@@ -64,18 +65,37 @@ export default function VillaTourEditor({ sections, onChange }: VillaTourEditorP
     onChange(copy);
   };
 
-  const handleFileUpload = (sIdx: number, files: FileList | null) => {
+  const handleFileUpload = async (sIdx: number, files: FileList | null) => {
     if (!files || files.length === 0) return;
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          const current = sections[sIdx]?.images || [];
-          updateSection(sIdx, { images: [...current, reader.result] });
+    setUploadingSection(sIdx);
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of Array.from(files)) {
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+        const data = await res.json();
+
+        if (data.configured && data.url) {
+          uploadedUrls.push(data.url);
+        } else {
+          // Fallback to base64 if Cloudinary env vars are not configured yet
+          const dataUrl = await new Promise<string>((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () =>
+              resolve(typeof reader.result === "string" ? reader.result : "");
+            reader.readAsDataURL(file);
+          });
+          if (dataUrl) uploadedUrls.push(dataUrl);
         }
-      };
-      reader.readAsDataURL(file);
-    });
+      }
+      if (uploadedUrls.length > 0) {
+        const current = sections[sIdx]?.images || [];
+        updateSection(sIdx, { images: [...current, ...uploadedUrls] });
+      }
+    } finally {
+      setUploadingSection(null);
+    }
   };
 
   const addImageUrl = (sIdx: number) => {
@@ -194,11 +214,12 @@ export default function VillaTourEditor({ sections, onChange }: VillaTourEditorP
             <div className="flex flex-col sm:flex-row gap-2">
               <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-lg bg-white border border-dashed border-[#206bc4] text-[#206bc4] hover:bg-blue-50 text-xs sm:text-[11px] font-semibold cursor-pointer shrink-0">
                 <Upload className="w-3.5 h-3.5" />
-                Upload Photos
+                {uploadingSection === sIdx ? "Uploading..." : "Upload Photos"}
                 <input
                   type="file"
                   accept="image/*"
                   multiple
+                  disabled={uploadingSection === sIdx}
                   className="hidden"
                   onChange={(e) => handleFileUpload(sIdx, e.target.files)}
                 />
