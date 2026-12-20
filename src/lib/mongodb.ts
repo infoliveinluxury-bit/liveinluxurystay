@@ -27,9 +27,16 @@ export async function connectDB(): Promise<typeof mongoose | null> {
   if (!cached.promise) {
     cached.promise = mongoose.connect(MONGODB_URI, {
       bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
     });
   }
 
-  cached.conn = await cached.promise;
-  return cached.conn;
+  try {
+    cached.conn = await cached.promise;
+    return cached.conn;
+  } catch (err) {
+    cached.promise = null;
+    console.error("MongoDB connection error (falling back to memory):", err);
+    return null;
+  }
 }
