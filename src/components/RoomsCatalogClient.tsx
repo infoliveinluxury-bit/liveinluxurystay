@@ -52,6 +52,8 @@ function RoomGridCard({ villa }: { villa: Villa }) {
           <img
             src={villa.images[imgIdx]}
             alt={`${villa.name} ${imgIdx + 1}`}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
         </Link>

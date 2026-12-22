@@ -201,11 +201,15 @@ export default function HomePage() {
               <img
                 src="/storage/general/dsc09587.jpg"
                 alt="Live In Luxury Villa"
+                loading="lazy"
+                decoding="async"
                 className="rounded-2xl sm:rounded-3xl object-cover w-full h-56 sm:h-80 shadow-lg border-2 border-white"
               />
               <img
                 src="/storage/general/dsc00460.jpg"
                 alt="Luxury Poolside"
+                loading="lazy"
+                decoding="async"
                 className="rounded-2xl sm:rounded-3xl object-cover w-full h-56 sm:h-80 shadow-lg border-2 border-white mt-6 sm:mt-10"
               />
             </div>

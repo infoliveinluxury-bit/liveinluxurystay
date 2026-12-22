@@ -49,6 +49,9 @@ export default function HeroSlider() {
               <img
                 src={item.image}
                 alt={item.title}
+                loading={idx === 0 ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={idx === 0 ? "high" : "low"}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -109,6 +112,8 @@ export default function HeroSlider() {
                     <img
                       src={p.src}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-7 sm:h-10 lg:h-11 object-cover rounded-xs"
                     />
                   </div>

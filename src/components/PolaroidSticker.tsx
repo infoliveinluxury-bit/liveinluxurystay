@@ -20,6 +20,8 @@ export default function PolaroidSticker({
       <img
         src={src}
         alt=""
+        loading="lazy"
+        decoding="async"
         className="w-full h-8 sm:h-14 object-cover rounded-xs"
       />
     </div>

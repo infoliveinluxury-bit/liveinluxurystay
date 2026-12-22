@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import AutoHorizontalSlider from "@/components/AutoHorizontalSlider";
@@ -13,9 +13,27 @@ export default function VideoCarousel() {
     src: string;
   } | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
@@ -30,7 +48,7 @@ export default function VideoCarousel() {
   }, [activeVideo]);
 
   return (
-    <>
+    <div ref={sectionRef}>
       <AutoHorizontalSlider
         eyebrow="Villa Walkthroughs"
         title="Experience The Vibe"
@@ -41,17 +59,21 @@ export default function VideoCarousel() {
             key={vid.id}
             type="button"
             onClick={() => setActiveVideo(vid)}
-            className="shrink-0 w-[68%] sm:w-[38%] lg:w-[23.5%] snap-start rounded-2xl overflow-hidden bg-black shadow-md relative aspect-[9/15] group cursor-pointer text-left"
+            className="shrink-0 w-[68%] sm:w-[38%] lg:w-[23.5%] snap-start rounded-2xl overflow-hidden bg-neutral-900 shadow-md relative aspect-[9/15] group cursor-pointer text-left"
           >
-            <video
-              src={vid.src}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="w-full h-full object-cover pointer-events-none"
-            />
+            {inView ? (
+              <video
+                src={vid.src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover pointer-events-none"
+              />
+            ) : (
+              <div className="w-full h-full bg-neutral-900" />
+            )}
           </button>
         ))}
       </AutoHorizontalSlider>
@@ -92,6 +114,6 @@ export default function VideoCarousel() {
           </div>,
           document.body
         )}
-    </>
+    </div>
   );
 }

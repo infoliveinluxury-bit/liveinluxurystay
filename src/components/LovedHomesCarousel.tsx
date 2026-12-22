@@ -106,6 +106,8 @@ export default function LovedHomesCarousel() {
                   <img
                     src={villa.images[0]}
                     alt={villa.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#ff7000] text-white text-[11px] font-semibold shadow-sm">
